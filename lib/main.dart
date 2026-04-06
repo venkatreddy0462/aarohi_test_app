@@ -106,7 +106,7 @@ class _PlcPageState extends State<PlcPage> {
       );
 
       // Verify connection by reading physical output status
-      final testReq = _virtualInputElements[0].getReadRequest();
+      final testReq = _physicalOutputElements[0].getReadRequest();
       final testRes = await client.send(testReq);
       if (testRes != ModbusResponseCode.requestSucceed) {
         throw Exception('PLC Handshake failed: ${testRes.name}');
